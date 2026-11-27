@@ -43,7 +43,7 @@ Begin by loading optimized default options, then make sure settings are as below
 | Menu                                                 | Name                                     | Option            | Comment                                |
 | ---------------------------------------------------- | ---------------------------------------- | ----------------- | -------------------------------------- |
 | **Exit**                                             | Load Optimized Defaults                  | Ok                | _Begin with default settings_          |
-| **Ai Tweaker**                                       | Ai Overclock Tuner                       | XMP               | _Personal preference_                  |
+| **Ai Tweaker**                                       | Ai Overclock Tuner                       | Auto              | _Personal preference_                  |
 | **Advanced** <br>`CPU Configuration`                 | Intel Virtualization Technology          | Enabled           | _**Recommended \***_                   |
 | `CPU Configuration`                                  | SW Guard Extensions (SGX)                | Disabled          | _**Recommended \***_                   |
 | `CPU Configuration >` <br>`CPU - Power Management`   | CFG Lock                                 | Disabled          | _**Recommended \***_                   |
