@@ -38,43 +38,43 @@ Remember to read the [anti-hackintosh buyers guide](https://dortania.github.io/A
 ## BIOS setup
 Begin by loading optimized default options, then make sure settings are as below.
 
+✅ = Dortania recommendation, from the OpenCore Install Guide, [Skylake: Intel BIOS settings](https://dortania.github.io/OpenCore-Install-Guide/config.plist/skylake.html#intel-bios-settings), plus the iGPU and dGPU settings.<br>
+🟠 = Personal preference: my own choice for this build, not needed to boot macOS.
+
 **Version 3805**
 
-| Menu                                                 | Name                                     | Option            | Comment                                |
-| ---------------------------------------------------- | ---------------------------------------- | ----------------- | -------------------------------------- |
-| **Exit**                                             | Load Optimized Defaults                  | Ok                | _Begin with default settings_          |
-| **Ai Tweaker**                                       | Ai Overclock Tuner                       | Auto              | _Personal preference_                  |
-| **Advanced** <br>`CPU Configuration`                 | Intel Virtualization Technology          | Enabled           | _**Recommended \***_                   |
-| `CPU Configuration`                                  | SW Guard Extensions (SGX)                | Disabled          | _**Recommended \***_                   |
-| `CPU Configuration >` <br>`CPU - Power Management`   | CFG Lock                                 | Disabled          | _**Recommended \***_                   |
-| `System Agent Config`                                | VT-d                                     | Disabled          | _**Recommended \***_                   |
-| `System Agent Config`                                | Above 4G Decoding                        | Enabled           | _**Recommended \***_                   |
-| `System Agent Config >` <br>`Graphics Configuration` | Primary Display                          | PCIE              | _This build has a dGPU_                |
-| `System Agent Config >` <br>`Graphics Configuration` | iGPU-Multi-Monitor                       | Enabled           | _This build has a dGPU_                |
-| `System Agent Config >` <br>`Graphics Configuration` | RC6(Render Standby)                      | Auto              | _This build has a dGPU_                |
-| `System Agent Config >` <br>`Graphics Configuration` | DVMT Pre-Allocated                       | 64M               | _**Recommended \***_                   |
-| `PCH Configuration`                                  | IOAPIC 24-119 Entries                    | Enabled           |                                        |
-| `PCH Storage Config`                                 | SATA Mode Selection                      | AHCI              | _**Recommended \***_                   |
-| `Onboard Devices Config`                             | SupremeFX LED Lighting                   | Disabled          | _Personal preference_                  |
-| `Onboard Devices Config`                             | Asmedia USB 3.1 Controller               | Enabled           |                                        |
-| `Onboard Devices Config`                             | Asmedia USB 3.1 Battery Charging Support | Enabled           | _Personal preference_                  |
-| `Onboard Devices Config`                             | Wi-Fi Controller                         | Enabled           |                                        |
-| `Onboard Devices Config`                             | Bluetooth Controller                     | Enabled           |                                        |
-| `APM Configuration`                                  | Restore AC Power Loss                    | Power On          | _Personal preference_                  |
-| `APM Configuration`                                  | Power On By PCI-E                        | Enabled           |                                        |
-| `Network Stack Config`                               | Network Stack                            | Disabled          |                                        |
-| `USB Configuration`                                  | Legacy USB Support                       | Enabled           |                                        |
-| **Boot**                                             | Fast Boot                                | Disabled          | _**Recommended \***_                   |
-| `Boot Configuration`                                 | POST Delay Time                          | 0 sec             | _Personal preference_                  |
-| `Boot Configuration`                                 | Wait For 'F1' If Error                   | Disabled          | _Personal preference_                  |
-| `Boot Configuration`                                 | Setup Mode                               | Advanced Mode     | _Personal preference_                  |
-| `CSM (Compatibility Support Module)`                 | Launch CSM                               | Disabled          | _**Recommended \***_                   |
-| `Secure Boot`                                        | Secure Boot state                        | Disabled          | _**Recommended \***_                   |
-| `Secure Boot`                                        | OS Type                                  | Windows UEFI mode | _**Recommended \***_                   |
-|                                                      | Boot Option #1                           | OpenCore          | _Disable other boot options if needed_ |
-| **Exit**                                             | Save Changes & Reset                     | Ok                | _Save BIOS and reset_                  |
+| Menu                                                 | Name                                     | Option            | Why | Comment                          |
+| ---------------------------------------------------- | ---------------------------------------- | ----------------- | :-: | -------------------------------- |
+| **Exit**                                             | Load Optimized Defaults                  | Ok                |     | _Begin with default settings_    |
+| **Ai Tweaker**                                       | Ai Overclock Tuner                       | XMP               | 🟠  | _Better performance_             |
+| **Advanced** <br>`CPU Configuration`                 | Intel Virtualization Technology          | Enabled           | ✅  |                                  |
+| `CPU Configuration`                                  | SW Guard Extensions (SGX)                | Disabled          | ✅  |                                  |
+| `CPU Configuration >` <br>`CPU - Power Management`   | CFG Lock                                 | Disabled          | ✅  | _Lets macOS manage CPU power_    |
+| `System Agent Config`                                | VT-d                                     | Disabled          | ✅  |                                  |
+| `System Agent Config`                                | Above 4G Decoding                        | Enabled           | ✅  |                                  |
+| `System Agent Config >` <br>`Graphics Configuration` | Primary Display                          | PCIE              | ✅  | _This build has a dGPU_          |
+| `System Agent Config >` <br>`Graphics Configuration` | iGPU Multi-Monitor                       | Enabled           | ✅  | _This build has a dGPU_          |
+| `System Agent Config >` <br>`Graphics Configuration` | RC6(Render Standby)                      | Auto              | ✅  | _This build has a dGPU_          |
+| `System Agent Config >` <br>`Graphics Configuration` | DVMT Pre-Allocated                       | 64M               | ✅  |                                  |
+| `PCH Storage Config`                                 | SATA Mode Selection                      | AHCI              | ✅  |                                  |
+| `PCH-FW Configuration`                               | TPM Device Selection                     | Discrete TPM      | ✅  | _Keeps Intel Platform Trust off_ |
+| `Onboard Devices Config`                             | SupremeFX LED Lighting                   | Disabled          | 🟠  |                                  |
+| `Onboard Devices Config`                             | Asmedia USB 3.1 Battery Charging Support | Enabled           | 🟠  |                                  |
+| `Onboard Devices Config`                             | Wi-Fi Controller                         | Enabled           | 🟠  | _Used by macOS_                  |
+| `Onboard Devices Config`                             | Bluetooth Controller                     | Enabled           | 🟠  | _Used by macOS_                  |
+| `APM Configuration`                                  | ErP Ready                                | Disabled          | 🟠  | _Needed for Wake on LAN_         |
+| `APM Configuration`                                  | Restore AC Power Loss                    | Power On          | 🟠  | _Starts after a power cut_       |
+| `APM Configuration`                                  | Power On By PCI-E                        | Enabled           | 🟠  | _Wake on LAN_                    |
+| `USB Configuration`                                  | Legacy USB Support                       | Enabled           | ✅  | _Stand-in for XHCI Hand-off_     |
+| **Boot**                                             | Fast Boot                                | Disabled          | ✅  |                                  |
+| `Boot Configuration`                                 | POST Delay Time                          | 0 sec             | 🟠  |                                  |
+| `Boot Configuration`                                 | Wait For 'F1' If Error                   | Disabled          | 🟠  |                                  |
+| `Boot Configuration`                                 | Setup Mode                               | Advanced Mode     | 🟠  |                                  |
+| `CSM (Compatibility Support Module)`                 | Launch CSM                               | Disabled          | ✅  |                                  |
+| `Secure Boot`                                        | OS Type                                  | Windows UEFI mode | ✅  | _Keeps Secure Boot off_          |
+| **Exit**                                             | Save Changes & Reset                     | Ok                |     | _Save BIOS and reset_            |
 
-<sup>_* As recommended in OpenCore install guide, [Skylake: Intel BIOS settings](https://dortania.github.io/OpenCore-Install-Guide/config.plist/skylake.html#intel-bios-settings)._</sup>
+Every BIOS setting, with its default and the value used: [BIOS.md](BIOS.md)
 
 ## USB ports
 For USB mapping I enabled **ten** physical ports, and bluetooth <sup>M.2</sup>. That is every port available, except the internal USB 2.0 Header. Remember that you can have a total of 15 ports per USB controller, this board has two controllers. USB 3.0/1 counts as two ports for backward compatibility. See image and table below which ports are available and which I chose to map in USBPorts.kext. Use [USBMap](https://github.com/corpnewt/USBMap) or [Hackintool](https://github.com/headkaze/Hackintool) if you wish to create your own USB map. The ASMedia USB controller did not need a USB map.
